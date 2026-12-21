@@ -1,5 +1,132 @@
 # Changelog
 
+## 2.4.6
+
+> [!CAUTION]
+> This app is deprecated and will be removed in the future. This is a last
+> compatibility update to avoid the app breaking with newer Supervisor
+> releases; it receives no further updates. If the app is not in use
+> (e.g. it is not running), uninstall it. Otherwise, please migrate away from
+> multiprotocol: Update to Home Assistant Core 2026.6.0 or newer, which offers
+> a repair to migrate your Home Assistant Yellow or Connect ZBT-1 / SkyConnect
+> back to Zigbee firmware. Alternatively, follow the procedure to
+> [disable multiprotocol](https://connectzbt1.home-assistant.io/procedures/disable-multiprotocol/)
+> manually.
+
+- Declare the `NET_RAW` capability, which the app needs but did not request.
+- Declare the `/dev/net/tun` device used by OpenThread Border Router.
+- The app image is unchanged from 2.4.5.
+
+> [!WARNING]
+> Known issue on Home Assistant OS 18 and later: `otbr_firewall: false` makes
+> the OpenThread Border Router start script call `ip6tables-legacy`, which
+> fails because the kernel no longer provides the legacy IPv6 filter table.
+> `otbr-agent` then exits with code 3 in a loop and Thread stops working.
+> Keep `otbr_firewall` set to `true` (the default).
+
+## 2.4.5
+- Support Home Assistant Connect ZBT-1.
+
+## 2.4.4
+- Revert back to Silicon Labs Gecko SDK 4.3.1 while 4.4.0 instability is investigated.
+- Backport firmware modifications for improved stability.
+- Bump universal SiLabs flasher to 0.0.17
+
+## 2.4.3
+- ⚠️ Zigbee2MQTT does not yet support this version of the Gecko SDK. Do not update if you are using Z2M! ⚠️.
+- This is a re-release of 2.4.0 that is compatible only with Home Assistant Core 2024.1.0 and above.
+
+## 2.4.2
+- Bump universal SiLabs flasher to 0.0.16 so that firmware is successfully installed on startup.
+
+## 2.4.1
+
+- Revert back to Silicon Labs Gecko SDK 4.3.1 to maintain compatibility with Home Assistant Core 2023.12.0 and Zigbee2MQTT. If you are running 2024.1.0 with ZHA, you don't have to downgrade.
+
+## 2.4.0
+
+- Use Silicon Labs Gecko SDK 4.4.0
+- Bump universal SiLabs flasher to 0.0.16
+- Improved firmware configurations for Home Assistant Yellow and SkyConnect
+  for stability (without ZGP, with watchdog)
+
+## 2.3.2
+
+- Update mDNSResponder to 1790.80.10
+
+## 2.3.1
+
+- Use Silicon Labs Gecko SDK 4.3.1
+
+## 2.3.0
+
+- Add patch with new REST API to reset the OTBR
+- Bump universal SiLabs flasher to 0.0.13
+
+## 2.2.0
+
+- Use Silicon Labs Gecko SDK 4.3.0
+  - With this we get the OTBR version from May 17th, along with Border Agent ID
+    support (required for Android and iOS APIs)
+- Note: This update needs a new Multi-PAN firmware. Home Assistant SkyConnect and Yellow get automatically updated by this add-on.
+
+## 2.1.0
+
+- Add REST API patches to fix a bugs and support deleting datasets
+
+## 2.0.0
+
+- Update OpenThread REST API to latest upstreamed API variant
+
+## 1.1.3
+
+- Use native zigbeed on x86-64/amd64 architecture
+- Avoid deleting otbr-web user content twice
+
+## 1.1.2
+
+- Use Silicon Labs Gecko SDK 4.2.3
+- Avoid starting mdnsd when OpenThread Border Router is not enabled
+
+## 1.1.1
+
+- Bugfix: bump universal SiLabs flasher to 0.0.12 for amd64
+
+## 1.1.0
+
+- Use default baudrate of 460800 (WARNING: You MUST update your configuration!)
+- Bump universal SiLabs flasher to 0.0.12
+
+## 1.0.2
+
+- Use Silicon Labs Gecko SDK 4.2.2
+
+## 1.0.1
+
+- Use host namespace for hostname (make sure that the BR is announced with the
+  systems real hostname)
+
+## 1.0.0
+
+- Remove Web UI via ingress (expose ports to use the Web UI, see documentation)
+- Change vendor name to "Home Assistant" and product name to Silicon Labs
+  Multiprotocol" (used in OTBR mDNS/DNS-SD announcments)
+
+## 0.13.1
+
+- Set default baudrate 115200 correctly
+- Prevent OTBR discovery service from start when OTBR is disabled
+- Fix REST API to correctly set the Connection HTTP header on amd64
+- Fix network device support (properly start socat if necessary) on amd64
+
+## 0.13.0
+
+- Use Silicon Labs Gecko SDK 4.2.1
+- Let the OTBR REST API listen on local interface only by default
+- Automatically flash firmware by default
+- Disable OTBR web interface by default (see documentation)
+- Fix network device support (properly start socat if necessary)
+
 ## 0.12.0
 
 - Use Silicon Labs Gecko SDK 4.1.4

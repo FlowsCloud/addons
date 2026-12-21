@@ -1,5 +1,147 @@
 # Changelog
 
+## 10.6.0
+
+This release updates OpenSSH to 10.3_p1-r2, which fixes a password authentication bypass in the SSH server ([see OpenSSH release notes](https://www.openssh.org/releasenotes.html#10.6p2)). Note that the issue should not be exploitable with the default setup of this app, even when password authentication is enabled.
+
+- Update base image to 3.24-2026.10.3
+- Enable screen reader mode in the web terminal
+- Update home-assistant/cli to v5.6.0
+- Publish app to GHCR
+
+## 10.5.0
+
+- Update Home Assistant CLI to 5.5.0
+- Rename the `/addons` and `/addon_configs` bind mounts to `/local_apps` and `/app_configs` to match Home Assistant's app terminology.
+
+## 10.4.0
+
+- Update to Alpine 3.24
+- Update Home Assistant CLI to 5.3.1
+
+## 10.3.0
+
+- Update Home Assistant CLI to 5.2.0
+
+## 10.2.0
+
+- Update Home Assistant CLI to 5.1.0
+- Update base image to 3.23-2026.04.0
+
+## 10.1.0
+
+- Update Home Assistant CLI to 5.0.0
+- Update base image to 3.23-2026.03.1
+
+## 10.0.2
+
+- Remove advanced flag in the app config
+
+## 10.0.1
+
+- Fix default shell
+
+## 10.0.0
+
+- Upgrade to Alpine 3.23
+- Upgrade Home Assistant CLI to 4.46.0
+- Use ttyd from Alpine package repository
+
+## 9.22.0
+
+- Upgrade Home Assistant CLI to 4.45.0
+
+## 9.21.0
+
+- Remove support for armhf, armv7, and i386 architectures
+- Upgrade Home Assistant CLI to 4.44.0
+
+## 9.20.1
+
+- Fix default shell
+
+## 9.20.0
+
+- Upgrade Home Assistant CLI to 4.41.0
+- Upgrade to Alpine Linux 3.22
+- Upgrade libwebsockets to 4.4.1
+
+## 9.19.0
+
+- Disable keyboard interactive authentication method if keys are used
+
+## 9.18.0
+
+- Upgrade Home Assistant CLI to 4.39.0
+
+## 9.17.0
+
+- Upgrade Home Assistant CLI to 4.38.0
+- Upgrade libwebsockets to 4.3.5
+
+## 9.16.0
+
+- Upgrade ttyd to 1.7.7 (fixes copy to clipboard using shift and drag)
+
+## 9.15.0
+
+- Upgrade Home Assistant CLI to 4.36.0
+
+## 9.14.0
+
+- Upgrade Home Assistant CLI to 4.34.0
+
+## 9.13.0
+
+- Enable ha command completion for non-login shell (e.g. the web terminal)
+
+## 9.12.0
+
+- Install completions for ha commands
+- Fix bash_history file check in startup
+
+## 9.11.0
+
+- Upgrade Home Assistant CLI to 4.32.0
+
+## 9.10.0
+
+- Upgrade Home Assistant CLI to 4.31.0
+
+## 9.9.0
+
+- Upgrade to Alpine Linux 3.19
+- Upgrade Home Assistant CLI to 4.29.0
+- Upgrade libwebsockets to 4.3.3
+- Upgrade ttyd to 1.7.4
+
+## 9.8.1
+
+- Add `/config` symlink to for backward and docs compatibility.
+
+## 9.8.0
+
+- Please note: the `/config` folder has been renamed to `/homeassistant`.
+- Add support for accessing public add-on configurations
+- Upgrade to Alpine 3.18
+
+## 9.7.1
+
+- Upgrade Home Assistant CLI to 4.26.0
+
+## 9.7.0
+
+- Upgrade Home Assistant CLI to 4.23.0
+- Upgrade to Alpine 3.17
+- Update ttyd to 1.7.3
+- Update libwebsockets to 4.3.2
+
+## 9.6.2
+
+- Make SUPERVISOR_TOKEN available as an SSH environment variable,
+  making it possible to invoke the Home Assistant CLI
+  without an interactive bash session.
+
 ## 9.6.1
 
 - Upgrade Home Assistant CLI to 4.21.0
